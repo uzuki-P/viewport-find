@@ -32,3 +32,8 @@ chrome.commands.onCommand.addListener((command, tab) => {
   if (command === "toggle-find") run(tab, "toggle");
   else if (command === "show-find") run(tab, "show");
 });
+
+// Ctrl+F from shortcut.js, sent only when the page didn't handle the key.
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (message === "show-find") run(sender.tab, "show");
+});

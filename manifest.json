@@ -9,6 +9,16 @@
     "scripting",
     "storage"
   ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["shortcut.js"],
+      "run_at": "document_start"
+    }
+  ],
   "background": {
     "service_worker": "background.js"
   },
@@ -28,7 +38,7 @@
       "description": "Open or close the find bar"
     },
     "show-find": {
-      "description": "Open or focus the find bar (assign Ctrl+F to replace the browser's find)"
+      "description": "Open or focus the find bar"
     }
   },
   "icons": {

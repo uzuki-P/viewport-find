@@ -173,6 +173,10 @@
       // Ctrl/Cmd+Enter uses the other mode for a single press.
       const flip = e.ctrlKey || e.metaKey;
       step(e.shiftKey ? -1 : 1, state.skipViewport !== flip);
+    } else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "f") {
+      // The bar stops key events, so shortcut.js never sees this one.
+      e.preventDefault();
+      input.select();
     }
   });
 

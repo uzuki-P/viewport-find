@@ -10,9 +10,11 @@ A Chrome extension (Manifest V3) for find in page. It works like Chrome's find b
 
 ### Use Ctrl+F
 
-The extension has a second command, "Open or focus the find bar", with no default key. Chrome won't let an extension claim a browser shortcut by default, so you assign it yourself. In Brave, open `brave://extensions/shortcuts` and set that command to `Ctrl+F`. Pressing it again while the bar is open selects the query text, as the browser's find does. It never closes the bar.
+`Ctrl+F` (`Cmd+F` on macOS) opens the bar on any page that doesn't use the key itself. Sites with their own find, such as Google Docs, keep `Ctrl+F`. A small script, `shortcut.js`, listens for the key after the page's own listeners have run. It opens the bar only if the page didn't call `preventDefault` or `stopPropagation`. Pressing `Ctrl+F` again while the bar is open selects the query text, as the browser's find does. It never closes the bar.
 
-The browser's own find stays reachable from the menu. Pages that refuse injection, such as `brave://` pages, the Web Store, and the PDF viewer, won't open any find bar on `Ctrl+F`.
+The browser's find also answers `Ctrl+F` on pages that leave the key alone, so remove that shortcut from the browser. Brave lets you do this at `brave://settings/system/shortcuts`. Don't assign `Ctrl+F` to an extension command at `brave://extensions/shortcuts`. The browser takes a command's key before the page sees it, so Google Docs would lose `Ctrl+F`. The "Open or focus the find bar" command is still there if you want it on a different key.
+
+Pages that refuse extension scripts, such as `brave://` pages, the Web Store, and the PDF viewer, won't open any find bar on `Ctrl+F`.
 
 ## Keys
 
@@ -46,7 +48,7 @@ Next selects the first match after the current one whose bottom edge is below th
 
 ## Performance
 
-- The bar is injected only when you open it (`activeTab` + `scripting`), so other pages run no code.
+- The bar is injected only when you open it. Every other page runs only `shortcut.js`, which listens for keydown and nothing else. It needs access to all sites, which the extension asks for at install.
 - Highlights use the CSS Custom Highlight API. The extension never inserts `<mark>` elements or changes page layout.
 - Matches are `StaticRange` objects, which add no cost to the page's DOM mutations.
 - Visible text is indexed once and reused for every keystroke. DOM changes clear the index, and content changes trigger a re-search after 300 ms.
